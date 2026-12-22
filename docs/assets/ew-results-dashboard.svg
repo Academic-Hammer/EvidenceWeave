@@ -1,0 +1,177 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="980" height="516" viewBox="0 0 980 516" role="img" aria-labelledby="rd-t rd-d">
+  <title id="rd-t">EvidenceWeave-27B Benchmark Performance and Controlled Query-Source Token Efficiency</title>
+  <desc id="rd-d">Left: EvidenceWeave-27B lifts 5-benchmark multimodal deep-search mean from 39.4% to 46.4% (+7.0 pp), surpassing Qwen3.5-397B-A17B (44.2%), while keeping factual search at 79.1% vs 78.5%. Right: Under identical Qwen3.5-27B backbone and Qwen3.7-Plus teacher, 335M EvidenceWeave tokens achieve +7.2 pp 4-suite gain versus +2.9 pp for 994M combined public tokens.</desc>
+  <defs>
+    <linearGradient id="indBar" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#4F46E5"/>
+      <stop offset="100%" stop-color="#0D9488"/>
+    </linearGradient>
+  </defs>
+  <rect x="1" y="1" width="978" height="514" rx="16" fill="#F8FAFC" stroke="#CBD5E1" stroke-width="1.5"/>
+  <!-- Dark slate header strip -->
+  <path d="M 1 17 Q 1 1 17 1 H 963 Q 979 1 979 17 V 72 H 1 Z" fill="#0F172A"/>
+  <g font-family="DejaVu Sans, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif">
+    <text x="28" y="33" font-size="18.5" font-weight="700" fill="#F8FAFC">Post-Training Transfer &amp; Controlled Token Efficiency (Qwen3.5-27B SFT, No RL)</text>
+    <text x="28" y="55" font-size="12.2" fill="#94A3B8">Single-stage SFT on verified Qwen3.7-Plus trajectories (335M tokens) · Mean of 4 runs per question under identical tools</text>
+
+    <!-- LEFT CARD: 9-Benchmark Dumbbell & Gain View -->
+    <rect x="20" y="88" width="556" height="408" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/>
+    <text x="38" y="114" font-size="12" font-weight="700" fill="#4F46E5" letter-spacing="0.05em">A · NINE-BENCHMARK EVALUATION (BASE vs. EVIDENCEWEAVE-27B)</text>
+
+    <!-- Mini Legend -->
+    <circle cx="42" cy="133" r="4.5" fill="#FFFFFF" stroke="#64748B" stroke-width="2"/>
+    <text x="52" y="137" font-size="11.2" fill="#475569">Qwen3.5-27B</text>
+    <circle cx="148" cy="133" r="5" fill="#4F46E5"/>
+    <text x="159" y="137" font-size="11.2" font-weight="700" fill="#1E293B">EvidenceWeave-27B</text>
+    <text x="494" y="137" font-size="10.6" font-weight="700" fill="#64748B" text-anchor="end">BASE / OURS</text>
+    <text x="542" y="137" font-size="10.8" font-weight="700" fill="#64748B" text-anchor="middle">GAIN</text>
+    <line x1="38" y1="146" x2="558" y2="146" stroke="#E2E8F0" stroke-width="1"/>
+
+    <line x1="199.8" y1="150" x2="199.8" y2="466" stroke="#F1F5F9" stroke-width="1"/>
+    <text x="199.8" y="483" font-size="10.5" fill="#64748B" text-anchor="middle">30%</text>
+    <line x1="263.2" y1="150" x2="263.2" y2="466" stroke="#F1F5F9" stroke-width="1"/>
+    <text x="263.2" y="483" font-size="10.5" fill="#64748B" text-anchor="middle">50%</text>
+    <line x1="326.6" y1="150" x2="326.6" y2="466" stroke="#F1F5F9" stroke-width="1"/>
+    <text x="326.6" y="483" font-size="10.5" fill="#64748B" text-anchor="middle">70%</text>
+    <line x1="390.0" y1="150" x2="390.0" y2="466" stroke="#F1F5F9" stroke-width="1"/>
+    <text x="390.0" y="483" font-size="10.5" fill="#64748B" text-anchor="middle">90%</text>
+    <text x="38" y="168" font-size="12.5" font-weight="600" fill="#0F172A">MM-BrowseComp</text>
+    <line x1="204.0" y1="164" x2="226.5" y2="164" stroke="#4F46E5" stroke-width="3.2" stroke-linecap="round"/>
+    <circle cx="204.0" cy="164" r="4.5" fill="#FFFFFF" stroke="#64748B" stroke-width="2"/>
+    <circle cx="226.5" cy="164" r="5.5" fill="#4F46E5"/>
+    <text x="448" y="168" font-size="11.4" fill="#64748B" text-anchor="end">31.3</text>
+    <text x="456" y="168" font-size="11.2" fill="#94A3B8" text-anchor="middle">/</text>
+    <text x="494" y="168" font-size="11.5" font-weight="700" fill="#0F172A" text-anchor="end">38.4</text>
+    <rect x="504" y="155" width="52" height="18" rx="9" fill="#EEF2FF"/>
+    <text x="530" y="168" font-size="11.4" font-weight="700" fill="#4338CA" text-anchor="middle">+7.1</text>
+    <text x="38" y="195" font-size="12.5" font-weight="600" fill="#0F172A">MMSearch-Plus</text>
+    <line x1="223.9" y1="191" x2="240.4" y2="191" stroke="#4F46E5" stroke-width="3.2" stroke-linecap="round"/>
+    <circle cx="223.9" cy="191" r="4.5" fill="#FFFFFF" stroke="#64748B" stroke-width="2"/>
+    <circle cx="240.4" cy="191" r="5.5" fill="#4F46E5"/>
+    <text x="448" y="195" font-size="11.4" fill="#64748B" text-anchor="end">37.6</text>
+    <text x="456" y="195" font-size="11.2" fill="#94A3B8" text-anchor="middle">/</text>
+    <text x="494" y="195" font-size="11.5" font-weight="700" fill="#0F172A" text-anchor="end">42.8</text>
+    <rect x="504" y="182" width="52" height="18" rx="9" fill="#EEF2FF"/>
+    <text x="530" y="195" font-size="11.4" font-weight="700" fill="#4338CA" text-anchor="middle">+5.2</text>
+    <text x="38" y="222" font-size="12.5" font-weight="600" fill="#0F172A">BrowseComp-V<tspan dy="-4" font-size="9">3</tspan><tspan dy="4"> </tspan></text>
+    <line x1="205.2" y1="218" x2="234.7" y2="218" stroke="#4F46E5" stroke-width="3.2" stroke-linecap="round"/>
+    <circle cx="205.2" cy="218" r="4.5" fill="#FFFFFF" stroke="#64748B" stroke-width="2"/>
+    <circle cx="234.7" cy="218" r="5.5" fill="#4F46E5"/>
+    <text x="448" y="222" font-size="11.4" fill="#64748B" text-anchor="end">31.7</text>
+    <text x="456" y="222" font-size="11.2" fill="#94A3B8" text-anchor="middle">/</text>
+    <text x="494" y="222" font-size="11.5" font-weight="700" fill="#0F172A" text-anchor="end">41.0</text>
+    <rect x="504" y="209" width="52" height="18" rx="9" fill="#EEF2FF"/>
+    <text x="530" y="222" font-size="11.4" font-weight="700" fill="#4338CA" text-anchor="middle">+9.3</text>
+    <text x="38" y="249" font-size="12.5" font-weight="600" fill="#0F172A">VisBrowse-Bench</text>
+    <line x1="258.5" y1="245" x2="281.0" y2="245" stroke="#4F46E5" stroke-width="3.2" stroke-linecap="round"/>
+    <circle cx="258.5" cy="245" r="4.5" fill="#FFFFFF" stroke="#64748B" stroke-width="2"/>
+    <circle cx="281.0" cy="245" r="5.5" fill="#4F46E5"/>
+    <text x="448" y="249" font-size="11.4" fill="#64748B" text-anchor="end">48.5</text>
+    <text x="456" y="249" font-size="11.2" fill="#94A3B8" text-anchor="middle">/</text>
+    <text x="494" y="249" font-size="11.5" font-weight="700" fill="#0F172A" text-anchor="end">55.6</text>
+    <rect x="504" y="236" width="52" height="18" rx="9" fill="#EEF2FF"/>
+    <text x="530" y="249" font-size="11.4" font-weight="700" fill="#4338CA" text-anchor="middle">+7.1</text>
+    <text x="38" y="276" font-size="12.5" font-weight="600" fill="#0F172A">BrowseComp-VL</text>
+    <line x1="256.6" y1="272" x2="277.2" y2="272" stroke="#4F46E5" stroke-width="3.2" stroke-linecap="round"/>
+    <circle cx="256.6" cy="272" r="4.5" fill="#FFFFFF" stroke="#64748B" stroke-width="2"/>
+    <circle cx="277.2" cy="272" r="5.5" fill="#4F46E5"/>
+    <text x="448" y="276" font-size="11.4" fill="#64748B" text-anchor="end">47.9</text>
+    <text x="456" y="276" font-size="11.2" fill="#94A3B8" text-anchor="middle">/</text>
+    <text x="494" y="276" font-size="11.5" font-weight="700" fill="#0F172A" text-anchor="end">54.4</text>
+    <rect x="504" y="263" width="52" height="18" rx="9" fill="#EEF2FF"/>
+    <text x="530" y="276" font-size="11.4" font-weight="700" fill="#4338CA" text-anchor="middle">+6.5</text>
+    <rect x="30" y="287" width="534" height="26" rx="7" fill="#EEF2FF" stroke="#C7D2FE" stroke-width="1"/>
+    <text x="38" y="304" font-size="12.6" font-weight="700" fill="#312E81">5-Suite Deep Mean</text>
+    <line x1="229.6" y1="300" x2="251.8" y2="300" stroke="#4338CA" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="229.6" cy="300" r="4.8" fill="#FFFFFF" stroke="#4338CA" stroke-width="2.2"/>
+    <circle cx="251.8" cy="300" r="6" fill="#4338CA"/>
+    <text x="272" y="304" font-size="9.8" font-weight="700" fill="#4338CA">beats 397B (44.2)</text>
+    <text x="448" y="304" font-size="11.5" fill="#4338CA" text-anchor="end">39.4</text>
+    <text x="456" y="304" font-size="11.2" fill="#6366F1" text-anchor="middle">/</text>
+    <text x="494" y="304" font-size="11.6" font-weight="700" fill="#312E81" text-anchor="end">46.4</text>
+    <rect x="504" y="291" width="52" height="18" rx="9" fill="#4338CA"/>
+    <text x="530" y="304" font-size="11.4" font-weight="700" fill="#FFFFFF" text-anchor="middle">+7.0</text>
+    <line x1="38" y1="322" x2="558" y2="322" stroke="#E2E8F0" stroke-width="1"/>
+    <text x="38" y="338" font-size="12.3" font-weight="500" fill="#334155">MMSearch</text>
+    <line x1="356.1" y1="334" x2="352.0" y2="334" stroke="#E11D48" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="356.1" cy="334" r="4.3" fill="#FFFFFF" stroke="#64748B" stroke-width="1.8"/>
+    <circle cx="352.0" cy="334" r="5.2" fill="#E11D48"/>
+    <text x="448" y="338" font-size="11.4" fill="#64748B" text-anchor="end">79.3</text>
+    <text x="456" y="338" font-size="11.2" fill="#94A3B8" text-anchor="middle">/</text>
+    <text x="494" y="338" font-size="11.5" font-weight="700" fill="#0F172A" text-anchor="end">78.0</text>
+    <rect x="504" y="325" width="52" height="18" rx="9" fill="#FFF1F2"/>
+    <text x="530" y="338" font-size="11.3" font-weight="700" fill="#BE123C" text-anchor="middle">-1.3</text>
+    <text x="38" y="364" font-size="12.3" font-weight="500" fill="#334155">SimpleVQA</text>
+    <line x1="340.9" y1="360" x2="344.4" y2="360" stroke="#0D9488" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="340.9" cy="360" r="4.3" fill="#FFFFFF" stroke="#64748B" stroke-width="1.8"/>
+    <circle cx="344.4" cy="360" r="5.2" fill="#0D9488"/>
+    <text x="448" y="364" font-size="11.4" fill="#64748B" text-anchor="end">74.5</text>
+    <text x="456" y="364" font-size="11.2" fill="#94A3B8" text-anchor="middle">/</text>
+    <text x="494" y="364" font-size="11.5" font-weight="700" fill="#0F172A" text-anchor="end">75.6</text>
+    <rect x="504" y="351" width="52" height="18" rx="9" fill="#ECFDF5"/>
+    <text x="530" y="364" font-size="11.3" font-weight="700" fill="#0F766E" text-anchor="middle">+1.1</text>
+    <text x="38" y="390" font-size="12.3" font-weight="500" fill="#334155">LiveVQA</text>
+    <line x1="372.6" y1="386" x2="376.4" y2="386" stroke="#0D9488" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="372.6" cy="386" r="4.3" fill="#FFFFFF" stroke="#64748B" stroke-width="1.8"/>
+    <circle cx="376.4" cy="386" r="5.2" fill="#0D9488"/>
+    <text x="448" y="390" font-size="11.4" fill="#64748B" text-anchor="end">84.5</text>
+    <text x="456" y="390" font-size="11.2" fill="#94A3B8" text-anchor="middle">/</text>
+    <text x="494" y="390" font-size="11.5" font-weight="700" fill="#0F172A" text-anchor="end">85.7</text>
+    <rect x="504" y="377" width="52" height="18" rx="9" fill="#ECFDF5"/>
+    <text x="530" y="390" font-size="11.3" font-weight="700" fill="#0F766E" text-anchor="middle">+1.2</text>
+    <text x="38" y="416" font-size="12.3" font-weight="500" fill="#334155">FVQA</text>
+    <line x1="344.7" y1="412" x2="349.4" y2="412" stroke="#0D9488" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="344.7" cy="412" r="4.3" fill="#FFFFFF" stroke="#64748B" stroke-width="1.8"/>
+    <circle cx="349.4" cy="412" r="5.2" fill="#0D9488"/>
+    <text x="448" y="416" font-size="11.4" fill="#64748B" text-anchor="end">75.7</text>
+    <text x="456" y="416" font-size="11.2" fill="#94A3B8" text-anchor="middle">/</text>
+    <text x="494" y="416" font-size="11.5" font-weight="700" fill="#0F172A" text-anchor="end">77.2</text>
+    <rect x="504" y="403" width="52" height="18" rx="9" fill="#ECFDF5"/>
+    <text x="530" y="416" font-size="11.3" font-weight="700" fill="#0F766E" text-anchor="middle">+1.5</text>
+    <rect x="30" y="427" width="534" height="24" rx="7" fill="#F0FDFA" stroke="#99F6E4" stroke-width="1"/>
+    <text x="38" y="443" font-size="12.3" font-weight="700" fill="#115E59">4-Suite Factual Mean</text>
+    <circle cx="353.6" cy="439" r="4.5" fill="#FFFFFF" stroke="#0D9488" stroke-width="2"/>
+    <circle cx="355.5" cy="439" r="5.5" fill="#0D9488"/>
+    <text x="448" y="443" font-size="11.5" fill="#0F766E" text-anchor="end">78.5</text>
+    <text x="456" y="443" font-size="11.2" fill="#14B8A6" text-anchor="middle">/</text>
+    <text x="494" y="443" font-size="11.6" font-weight="700" fill="#115E59" text-anchor="end">79.1</text>
+    <rect x="504" y="430.5" width="52" height="17" rx="8.5" fill="#0D9488"/>
+    <text x="530" y="443" font-size="11.3" font-weight="700" fill="#FFFFFF" text-anchor="middle">+0.6</text>
+
+    <rect x="592" y="88" width="368" height="408" rx="12" fill="#FFFFFF" stroke="#E2E8F0" stroke-width="1.2"/>
+    <text x="610" y="114" font-size="12" font-weight="700" fill="#0D9488" letter-spacing="0.05em">B · SAME BACKBONE &amp; TEACHER</text>
+    <text x="610" y="135" font-size="15.5" font-weight="700" fill="#0F172A">335M tokens beat 994M (+7.2 vs. +2.9)</text>
+    <text x="610" y="153" font-size="11.4" fill="#64748B">4-suite deep-search mean gain over Qwen3.5-27B (37.3%)</text>
+    <line x1="610" y1="164" x2="942" y2="164" stroke="#E2E8F0" stroke-width="1"/>
+
+    <line x1="776.0" y1="176" x2="776.0" y2="386" stroke="#334155" stroke-width="1.4"/>
+    <text x="610" y="198" font-size="12.3" font-weight="500" fill="#1E293B">OpenSearch-VL</text>
+    <text x="610" y="212" font-size="10.2" font-weight="600" fill="#64748B">388M SFT tokens · 36.8% avg</text>
+    <rect x="769.5" y="192" width="6.5" height="15" rx="4" fill="#F43F5E"/>
+    <text x="783.0" y="204" font-size="12" font-weight="700" fill="#E11D48">-0.5 pp</text>
+    <text x="610" y="241" font-size="12.3" font-weight="500" fill="#1E293B">REDSearcher-MM</text>
+    <text x="610" y="255" font-size="10.2" font-weight="600" fill="#64748B">517M SFT tokens · 39.4% avg</text>
+    <rect x="776.0" y="235" width="27.3" height="15" rx="4" fill="#94A3B8"/>
+    <text x="810.3" y="247" font-size="12" font-weight="700" fill="#475569">+2.1 pp</text>
+    <text x="610" y="284" font-size="12.3" font-weight="500" fill="#1E293B">REDSearcher + VDR</text>
+    <text x="610" y="298" font-size="10.2" font-weight="600" fill="#64748B">606M SFT tokens · 39.4% avg</text>
+    <rect x="776.0" y="278" width="27.3" height="15" rx="4" fill="#94A3B8"/>
+    <text x="810.3" y="290" font-size="12" font-weight="700" fill="#475569">+2.1 pp</text>
+    <text x="610" y="327" font-size="12.3" font-weight="500" fill="#1E293B">All 3 Public Pools</text>
+    <text x="610" y="341" font-size="10.2" font-weight="600" fill="#64748B">994M SFT tokens · 40.2% avg</text>
+    <rect x="776.0" y="321" width="37.7" height="15" rx="4" fill="#94A3B8"/>
+    <text x="820.7" y="333" font-size="12" font-weight="700" fill="#475569">+2.9 pp</text>
+    <rect x="602" y="352" width="348" height="36" rx="8" fill="#EEF2FF" stroke="#A5B4FC" stroke-width="1.2"/>
+    <text x="610" y="370" font-size="12.3" font-weight="700" fill="#312E81">EvidenceWeave</text>
+    <text x="610" y="384" font-size="10.2" font-weight="600" fill="#4F46E5">335M SFT tokens · 44.5% avg</text>
+    <rect x="776.0" y="364" width="93.6" height="15" rx="4" fill="url(#indBar)"/>
+    <text x="876.6" y="376" font-size="12" font-weight="700" fill="#4338CA">+7.2 pp</text>
+
+    <!-- Bottom takeaway box inside Panel B -->
+    <rect x="608" y="404" width="336" height="76" rx="9" fill="#0F172A"/>
+    <text x="622" y="425" font-size="11.2" font-weight="700" fill="#5EEAD4">WHY QUERY QUALITY DOMINATES VOLUME</text>
+    <text x="622" y="444" font-size="11.2" fill="#CBD5E1">All 5 runs use identical screening, Qwen3.7-Plus</text>
+    <text x="622" y="460" font-size="11.2" fill="#CBD5E1">visual-filtered rollouts &amp; SFT; w/o premise qual.</text>
+    <text x="622" y="474" font-size="11.2" fill="#94A3B8">drops 4-suite accuracy from <tspan font-weight="700" fill="#F8FAFC">44.5% to 41.2%</tspan>.</text>
+  </g>
+</svg>

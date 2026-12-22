@@ -1,0 +1,771 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>EvidenceWeave — The Sufficiency–Necessity Gap in Multimodal Search Agent Post-Training (ICLR 2027)</title>
+  <meta name="description" content="EvidenceWeave (ICLR 2027): Closing the sufficiency–necessity gap in multimodal search task synthesis through premise qualification, source-withheld web probing, and implicit defining-relation composition.">
+  <meta name="color-scheme" content="light dark">
+  <meta name="theme-color" content="#F8FAFD" media="(prefers-color-scheme: light)">
+  <meta name="theme-color" content="#0B101D" media="(prefers-color-scheme: dark)">
+
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="EvidenceWeave: More Evidence to Build Than to Answer (ICLR 2027)">
+  <meta property="og:description" content="Closing the sufficiency–necessity gap in multimodal search synthesis: -39.1 pp without online visuals, +7.0 pp across 5 deep-search suites, and 335M tokens beating 994M public tokens.">
+  <meta property="og:url" content="https://academic-hammer.github.io/EvidenceWeave/">
+  <meta property="og:image" content="https://academic-hammer.github.io/EvidenceWeave/assets/og.png">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css" crossorigin="anonymous">
+  <script defer id="katex-js" src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js" crossorigin="anonymous"></script>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- Vector Icon Sprite -->
+  <svg class="sprite" aria-hidden="true">
+    <symbol id="i-pdf" viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M9 15h6"/><path d="M9 11h3"/></symbol>
+    <symbol id="i-ext" viewBox="0 0 24 24"><path d="M7 17L17 7"/><path d="M8 7h9v9"/></symbol>
+    <symbol id="i-gh" viewBox="0 0 24 24"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"/><path d="M9 18c-4.51 2-5-2-7-2"/></symbol>
+    <symbol id="i-quote" viewBox="0 0 24 24"><path d="M10 11H6a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v6c0 2.67-1.67 4.33-4 5"/><path d="M19 11h-4a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v6c0 2.67-1.67 4.33-4 5"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></symbol>
+    <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></symbol>
+    <symbol id="i-zoom" viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.35-4.35"/><path d="M11 8v6"/><path d="M8 11h6"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M4 12h16"/><path d="M4 17h16"/></symbol>
+  </svg>
+
+  <!-- Sticky Frosted Topbar -->
+  <header class="topbar">
+    <div class="topbar__progress" id="scroll-progress"></div>
+    <div class="container topbar__inner">
+      <a class="brand" href="#top">
+        <img src="assets/ew-mark.svg" width="30" height="30" alt="">
+        <span>Evidence<span class="brand__accent">Weave</span></span>
+      </a>
+      <button class="nav-toggle" id="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Toggle navigation">
+        <svg class="icon"><use href="#i-menu"/></svg>
+      </button>
+      <nav class="nav" id="site-nav" aria-label="Primary sections">
+        <a href="#gap" data-spy>Problem</a>
+        <a href="#method" data-spy>Method</a>
+        <a href="#studio" data-spy>Examples</a>
+        <a href="#results" data-spy>Results</a>
+        <a href="#proofs" data-spy>Behavior</a>
+        <a href="#citation" data-spy>Citation</a>
+        <a class="nav__cta" href="https://arxiv.org/abs/2612.34262" target="_blank" rel="noopener">arXiv:2612.34262 <svg class="icon" style="width:13px;height:13px"><use href="#i-ext"/></svg></a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- HERO: 3-SECOND FOCAL TAKEAWAY + 4 GIANT KPIS + LUMINOUS INTERACTIVE WALKTHROUGH -->
+    <section class="hero">
+      <div class="container">
+        <div class="hero__header" data-reveal>
+          <div class="hero__meta">
+            <span class="venue-chip"><span class="venue-chip__dot"></span>ICLR 2027</span>
+            <span class="inst-line">Beijing Institute of Technology &middot; Huawei Technologies Ltd.</span>
+          </div>
+
+          <div>
+            <div class="hero__brandline">
+              <img src="assets/ew-mark.svg" width="52" height="52" alt="EvidenceWeave emblem">
+              <span class="hero__wordmark">Evidence<span>Weave</span></span>
+            </div>
+          </div>
+
+          <h1 class="hero__title">
+            More Evidence to Build Than to Answer
+            <span class="hero__subtitle">The <span class="hl-grad">Sufficiency–Necessity Gap</span> in Task Synthesis for Multimodal Search Agent Post-Training</span>
+          </h1>
+
+          <div class="hero__thesis">
+            Building a question from web images does <strong>not</strong> mean an agent needs them to answer it.
+            <strong>EvidenceWeave</strong> certifies step-by-step multimodal necessity—so post-training teaches genuine <strong>online visual discovery</strong> and <strong>connected multi-step reasoning</strong>.
+          </div>
+
+          <div class="hero__actions">
+            <a class="btn btn--primary" href="https://arxiv.org/pdf/2612.34262" target="_blank" rel="noopener"><svg class="icon"><use href="#i-pdf"/></svg>Read Paper (PDF)</a>
+            <a class="btn btn--emerald" href="https://arxiv.org/abs/2612.34262" target="_blank" rel="noopener">arXiv:2612.34262 <svg class="icon" style="width:14px;height:14px"><use href="#i-ext"/></svg></a>
+            <a class="btn" href="https://github.com/Academic-Hammer/EvidenceWeave" target="_blank" rel="noopener"><svg class="icon"><use href="#i-gh"/></svg>GitHub</a>
+            <a class="btn" href="#citation"><svg class="icon"><use href="#i-quote"/></svg>BibTeX</a>
+            <span class="btn btn--ghost-pill" title="Undergoing institutional open-source review">Code <span class="pill-tag">Soon</span></span>
+            <span class="btn btn--ghost-pill" title="Undergoing institutional open-source review">Dataset <span class="pill-tag">Soon</span></span>
+          </div>
+        </div>
+
+        <!-- 4 Giant At-a-Glance Impact Metrics -->
+        <div class="focal-kpis" data-stagger-group>
+          <div class="fkpi" style="--accent:var(--emerald)">
+            <div class="fkpi__label">Causal Visual Necessity</div>
+            <div class="fkpi__num" style="color:var(--emerald-ink)"><span data-count="39.1" data-prefix="&minus;" data-suffix=" pp">&minus;39.1 pp</span></div>
+            <p class="fkpi__sub">Solve-rate drop without online visual tools (<strong>45.3% &rarr; 6.2%</strong>)</p>
+          </div>
+
+          <div class="fkpi" style="--accent:var(--amber)">
+            <div class="fkpi__label">Online Image Cropping</div>
+            <div class="fkpi__num"><span data-count="53.3" data-suffix="%">53.3%</span></div>
+            <p class="fkpi__sub">Teacher rollouts cropping web images (vs. <strong>&le; 0.4%</strong> in public sets)</p>
+          </div>
+
+          <div class="fkpi" style="--accent:var(--indigo)">
+            <div class="fkpi__label">5 Deep-Search Suites</div>
+            <div class="fkpi__num" style="color:var(--indigo)"><span data-count="7.0" data-prefix="+" data-suffix=" pp">+7.0 pp</span></div>
+            <p class="fkpi__sub"><strong>39.4% &rarr; 46.4%</strong> on Qwen3.5-27B, beating <strong>397B-A17B (44.2%)</strong></p>
+          </div>
+
+          <div class="fkpi" style="--accent:var(--indigo-mid)">
+            <div class="fkpi__label">Same Backbone &amp; Teacher</div>
+            <div class="fkpi__num"><span style="color:var(--indigo)" data-count="7.2" data-prefix="+">+7.2</span> <span style="font-size:1.1rem;font-weight:700;color:var(--muted)">vs. +2.9</span></div>
+            <p class="fkpi__sub"><strong>335M</strong> EvidenceWeave tokens beat <strong>994M</strong> public-query tokens</p>
+          </div>
+        </div>
+
+        <!-- Luminous Frosted Interactive Walkthrough Stage -->
+        <div class="theater" id="hero-theater" data-reveal>
+          <div class="theater__top">
+            <div class="theater__label">
+              <span class="live-badge">Interactive Walkthrough</span>
+              <span>Click through the 5 stages to see how EvidenceWeave locks an online-visual dependency</span>
+            </div>
+            <div class="theater__nav">
+              <button class="th-btn" id="th-prev" type="button">&larr; Prev</button>
+              <span class="th-step-indicator" id="th-count">Stage 1 / 5</span>
+              <button class="th-btn" id="th-next" type="button">Next &rarr;</button>
+            </div>
+          </div>
+
+          <div class="theater__steps" role="tablist" aria-label="Synthesis walkthrough stages">
+            <button class="th-step is-active" role="tab" aria-selected="true" type="button">
+              <span class="th-step__num">01 &middot; Naive Draft</span>
+              <span class="th-step__name">Why shortcuts appear</span>
+            </button>
+            <button class="th-step" role="tab" aria-selected="false" type="button">
+              <span class="th-step__num">02 &middot; Premise Mask</span>
+              <span class="th-step__name">Block side-clue bypass</span>
+            </button>
+            <button class="th-step" role="tab" aria-selected="false" type="button">
+              <span class="th-step__num">03 &middot; Web-Text Probe</span>
+              <span class="th-step__name">Hide image &amp; search prose</span>
+            </button>
+            <button class="th-step" role="tab" aria-selected="false" type="button">
+              <span class="th-step__num">04 &middot; Implicit Prompt</span>
+              <span class="th-step__name">0 supplied images</span>
+            </button>
+            <button class="th-step" role="tab" aria-selected="false" type="button">
+              <span class="th-step__num">05 &middot; Verified SFT</span>
+              <span class="th-step__name">Search &rarr; crop transfer</span>
+            </button>
+          </div>
+
+          <div class="theater__circuit" id="th-circuit"></div>
+
+          <div class="theater__body">
+            <div class="viewports">
+              <div class="vp-card is-bypassed" id="vp-1">
+                <div class="vp-card__head">
+                  <span>Online Drawing 1 &middot; Section</span>
+                  <span class="vp-pill vp-pill--bad" id="vp-1-pill">Skipped</span>
+                </div>
+                <div class="vp-img-wrap">
+                  <img src="assets/fig/reach_i1_thumb.png" alt="Kennedy Center REACH architectural section drawing showing legend callout 14 = Studio F">
+                  <div class="vp-reticle" style="right:8%;top:22%;width:33%;height:34%"></div>
+                </div>
+                <div class="vp-card__foot">
+                  <span>Kennedy Center REACH</span>
+                  <strong>14 &rarr; Studio F</strong>
+                </div>
+              </div>
+
+              <div class="vp-card is-bypassed" id="vp-2">
+                <div class="vp-card__head">
+                  <span>Online Drawing 2 &middot; Axonometric</span>
+                  <span class="vp-pill vp-pill--bad" id="vp-2-pill">Bypassed via prose</span>
+                </div>
+                <div class="vp-img-wrap">
+                  <img src="assets/fig/reach_i2_thumb.png" alt="Kennedy Center REACH exploded axonometric drawing showing legend 17 = Studio F and adjacent Studio J">
+                  <div class="vp-reticle" style="right:9%;top:18%;width:32%;height:36%"></div>
+                  <div class="vp-curtain">
+                    <strong>IMAGE HIDDEN IN PROBE</strong>
+                    <span>Testing whether live open-web text search can recover the answer alone</span>
+                  </div>
+                </div>
+                <div class="vp-card__foot">
+                  <span>#17 = Studio F</span>
+                  <strong>Right: Studio J</strong>
+                </div>
+              </div>
+            </div>
+
+            <div class="th-console">
+              <div>
+                <span class="vp-pill vp-pill--bad" id="th-pill">Stage 1 / 5</span>
+                <h2 class="th-console__title" id="th-title">Naming the bridge—or asking a prose-stated fact—bypasses both drawings</h2>
+              </div>
+              <div class="th-prompt">
+                <span class="th-prompt__kicker" id="th-kicker">Naive Multi-Hop Draft</span>
+                <div class="th-prompt__text" id="th-prompt"></div>
+              </div>
+              <div class="th-verdict" id="th-verdict"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 01 · FLOATING ARCHITECTURAL CHAPTER: THE CORE PROBLEM -->
+    <div class="chapter-wrap">
+      <section id="gap" class="chapter-shell" aria-labelledby="gap-title">
+        <div class="container">
+          <header class="sec-header" data-reveal>
+            <div class="sec-kicker"><span class="sec-idx">01</span>The Core Problem</div>
+            <h2 class="sec-title" id="gap-title">Four ways <span>synthetic search tasks leak</span></h2>
+            <p class="sec-lead">
+              Even hard questions built from real web images and multi-hop graphs leave shortcuts open—letting teachers and students answer correctly without the intended capabilities.
+            </p>
+          </header>
+
+          <div class="gap-grid" data-stagger-group>
+            <article class="gcard">
+              <div>
+                <span class="gcard__tag">Leak 1 &middot; Textual Recovery</span>
+                <h3>Web prose duplicates pixels</h3>
+              </div>
+              <div class="gcard__diagram">
+                <svg viewBox="0 0 300 64" width="100%" aria-hidden="true">
+                  <g font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="9.3" font-weight="700">
+                    <rect x="3" y="5" width="72" height="22" rx="5" fill="var(--indigo-soft)" stroke="var(--indigo-border)"/>
+                    <text x="39" y="19" fill="var(--indigo-strong)" text-anchor="middle">Input Photo</text>
+                    <line x1="75" y1="16" x2="104" y2="16" stroke="var(--quiet)" stroke-width="1.4" stroke-dasharray="3 2"/>
+                    <rect x="104" y="5" width="98" height="22" rx="5" fill="var(--surface-elev)" stroke="var(--svg-dash-stroke)" stroke-dasharray="3 2"/>
+                    <text x="153" y="19" fill="var(--muted)" text-anchor="middle">Visual Match (&times;)</text>
+                    <rect x="232" y="17" width="65" height="24" rx="6" fill="var(--indigo-cta)"/>
+                    <text x="264.5" y="32" fill="#FFFFFF" text-anchor="middle">Coria</text>
+                    <path d="M 155 46 H 198 Q 218 46 232 33" fill="none" stroke="var(--crimson)" stroke-width="2" stroke-dasharray="4 2.5"/>
+                    <rect x="3" y="35" width="152" height="21" rx="5" fill="var(--crimson-soft)" stroke="var(--crimson-border)"/>
+                    <text x="79" y="48.5" fill="var(--crimson-ink)" text-anchor="middle">Prose clue &rarr; text search</text>
+                  </g>
+                </svg>
+              </div>
+              <p class="gcard__summary">Encyclopedias &amp; tourism pages already state facts seen in the image (e.g., <span class="hl-leak">Caceres + Roman walls &rarr; Coria</span>).</p>
+              <div class="gcard__fix">Fix: Hide the image and attack with live web text search.</div>
+            </article>
+
+            <article class="gcard">
+              <div>
+                <span class="gcard__tag">Leak 2 &middot; Premise Bypass</span>
+                <h3>Side clues skip upstream hops</h3>
+              </div>
+              <div class="gcard__diagram">
+                <svg viewBox="0 0 300 64" width="100%" aria-hidden="true">
+                  <g font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="9.3" font-weight="700">
+                    <rect x="3" y="5" width="58" height="22" rx="5" fill="var(--surface-elev)" stroke="var(--svg-dash-stroke)" stroke-dasharray="3 2"/>
+                    <text x="32" y="19" fill="var(--muted)" text-anchor="middle">Hop 1 (&times;)</text>
+                    <rect x="69" y="5" width="58" height="22" rx="5" fill="var(--surface-elev)" stroke="var(--svg-dash-stroke)" stroke-dasharray="3 2"/>
+                    <text x="98" y="19" fill="var(--muted)" text-anchor="middle">Hops 2-4</text>
+                    <rect x="135" y="5" width="60" height="22" rx="5" fill="var(--surface-elev)" stroke="var(--svg-dash-stroke)" stroke-dasharray="3 2"/>
+                    <text x="165" y="19" fill="var(--muted)" text-anchor="middle">Hop 5 (&times;)</text>
+                    <rect x="222" y="17" width="75" height="24" rx="6" fill="var(--indigo-cta)"/>
+                    <text x="259.5" y="32" fill="#FFFFFF" text-anchor="middle">U.N.</text>
+                    <path d="M 167 46 H 198 Q 212 46 222 34" fill="none" stroke="var(--crimson)" stroke-width="2" stroke-dasharray="4 2.5"/>
+                    <rect x="3" y="35" width="164" height="21" rx="5" fill="var(--crimson-soft)" stroke="var(--crimson-border)"/>
+                    <text x="85" y="48.5" fill="var(--crimson-ink)" text-anchor="middle">Side clue: Czechoslovakia</text>
+                  </g>
+                </svg>
+              </div>
+              <p class="gcard__summary">One extra qualifier (<span class="hl-leak">Czechoslovakia founding member</span>) pinpoints the answer directly, skipping 5 upstream hops.</p>
+              <div class="gcard__fix">Fix: Counterfactually mask each premise with the source visible.</div>
+            </article>
+
+            <article class="gcard">
+              <div>
+                <span class="gcard__tag">Leak 3 &middot; Entity Disclosure</span>
+                <h3>Wording leaks mid-chain names</h3>
+              </div>
+              <div class="gcard__diagram">
+                <svg viewBox="0 0 300 64" width="100%" aria-hidden="true">
+                  <g font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="9.3" font-weight="700">
+                    <rect x="3" y="5" width="96" height="22" rx="5" fill="var(--surface-elev)" stroke="var(--svg-dash-stroke)" stroke-dasharray="3 2"/>
+                    <text x="51" y="19" fill="var(--muted)" text-anchor="middle">4 Art Hops (&times;)</text>
+                    <rect x="113" y="5" width="84" height="22" rx="5" fill="var(--crimson-soft)" stroke="var(--crimson-border)"/>
+                    <text x="155" y="19" fill="var(--crimson-ink)" text-anchor="middle">&ldquo;in Padua&rdquo;</text>
+                    <line x1="197" y1="16" x2="225" y2="25" stroke="var(--crimson)" stroke-width="2"/>
+                    <rect x="225" y="17" width="72" height="24" rx="6" fill="var(--indigo-cta)"/>
+                    <text x="261" y="32" fill="#FFFFFF" text-anchor="middle">Red Cross</text>
+                    <text x="150" y="50" fill="var(--crimson-ink)" font-size="9.1" text-anchor="middle">Solver enters directly at named city (1-step lookup)</text>
+                  </g>
+                </svg>
+              </div>
+              <p class="gcard__summary">Explicit names (<span class="hl-leak">&ldquo;in Padua&rdquo;</span>) or free-form LLM hints collapse multi-step chains into a terminal lookup.</p>
+              <div class="gcard__fix">Fix: Substitute intermediate entities strictly with defining clauses.</div>
+            </article>
+          </div>
+
+          <!-- Harmonized Soft-Wash Blind-Spot Card -->
+          <div class="blindspot" data-reveal>
+            <div>
+              <span class="live-badge">Blind Spot 4 &middot; Missing Online Visual Discovery</span>
+              <h3>100% input-image datasets don&rsquo;t teach finding images on the web</h3>
+              <p>
+                Prior open-web corpora attach an image to every prompt, reducing visual use to Turn-1 reverse image lookup. By leaving uniquely identifiable images online, <strong>EvidenceWeave starts 59.2% of tasks from pure text</strong>—forcing agents to actively search for and crop web visuals.
+              </p>
+            </div>
+            <div class="anim-bars" data-bar-group aria-label="Share of teacher trajectories cropping retrieved online images">
+              <div class="anim-bars__cap">Teacher trajectories cropping retrieved web images</div>
+              <div class="abar"><span class="abar__name">REDSearcher-MM</span><span class="abar__track"><span class="abar__fill" style="--w:0.8%"></span></span><span class="abar__val">0.0%</span></div>
+              <div class="abar"><span class="abar__name">Vision-DeepResearch</span><span class="abar__track"><span class="abar__fill" style="--w:0.8%"></span></span><span class="abar__val">0.0%</span></div>
+              <div class="abar"><span class="abar__name">OpenSearch-VL (SFT)</span><span class="abar__track"><span class="abar__fill" style="--w:1.2%"></span></span><span class="abar__val">&lt;0.1%</span></div>
+              <div class="abar"><span class="abar__name">OpenSearch-VL (RL)</span><span class="abar__track"><span class="abar__fill" style="--w:1.8%"></span></span><span class="abar__val">0.4%</span></div>
+              <div class="abar abar--ours"><span class="abar__name">EvidenceWeave (Ours)</span><span class="abar__track"><span class="abar__fill" style="--w:89%"></span></span><span class="abar__val">53.3%</span></div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 02 · METHOD: OPEN FORMAL EQUATIONS & THREE-STAGE ARCHITECTURE -->
+    <section id="method" class="section" aria-labelledby="method-title">
+      <div class="container">
+        <header class="sec-header" data-reveal>
+          <div class="sec-kicker"><span class="sec-idx">02</span>How EvidenceWeave Works</div>
+          <h2 class="sec-title" id="method-title">Certify every link <span>before weaving the question</span></h2>
+          <p class="sec-lead">
+            EvidenceWeave tests what each atomic fact actually requires across three nested access tiers, composes verified links backward into a DAG, and renders a single implicit prompt.
+          </p>
+        </header>
+
+        <!-- Interactive 3-Tier Access Strip -->
+        <div class="tier-console" id="tier-console" data-reveal>
+          <div class="tier-console__top">
+            <div style="font-weight:750;font-size:0.94rem;color:var(--ink)">Nested Access Tiers (<span data-tex="\lambda_0 \prec \lambda_t \prec \lambda_m">&lambda;<sub>0</sub> &prec; &lambda;<sub>t</sub> &prec; &lambda;<sub>m</sub></span>)</div>
+            <div style="font-size:0.8rem;color:var(--muted)">Click a tier to inspect available tools &amp; solve rates</div>
+          </div>
+          <div class="tier-tabs" role="tablist">
+            <button class="tier-tab" role="tab" aria-selected="false" type="button" data-tier-idx="0">
+              <span class="tier-tab__sym">Tier 1 &middot; &lambda;<sub>0</sub></span>
+              <span class="tier-tab__title">Closed-Book &amp; Input Media</span>
+            </button>
+            <button class="tier-tab" role="tab" aria-selected="false" type="button" data-tier-idx="1">
+              <span class="tier-tab__sym">Tier 2 &middot; &lambda;<sub>t</sub></span>
+              <span class="tier-tab__title">Open-Web Text Search</span>
+            </button>
+            <button class="tier-tab is-active" role="tab" aria-selected="true" type="button" data-tier-idx="2">
+              <span class="tier-tab__sym">Tier 3 &middot; &lambda;<sub>m</sub></span>
+              <span class="tier-tab__title">Online Visual Discovery &amp; Crop</span>
+            </button>
+          </div>
+          <div class="tier-detail" id="tier-detail"></div>
+        </div>
+
+        <!-- 3 Stage Cards with Open Formal Mathematical Criteria (No Collapsible Drawer!) -->
+        <div class="method-grid" data-stagger-group>
+          <article class="mstage">
+            <div>
+              <div class="mstage__eyebrow">Stage 01 &middot; Qualify</div>
+              <h3>Decouple premise &amp; access checks</h3>
+              <div class="mstage__viz">
+                <svg viewBox="0 0 298 58" width="100%" aria-hidden="true">
+                  <g font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="9.1" font-weight="700">
+                    <rect x="3" y="6" width="166" height="21" rx="5" fill="var(--amber-soft)" stroke="var(--amber-border)" stroke-width="1.3"/>
+                    <text x="86" y="19.5" fill="var(--amber-ink)" text-anchor="middle">1. Mask premise &rarr; fails?</text>
+                    <rect x="3" y="31" width="166" height="21" rx="5" fill="var(--emerald-soft)" stroke="var(--emerald-border)" stroke-width="1.3"/>
+                    <text x="86" y="44.5" fill="var(--emerald-ink)" text-anchor="middle">2. Hide image &rarr; resists text?</text>
+                    <path d="M 172 16.5 H 185 V 41.5 H 172 M 185 29 H 199" fill="none" stroke="var(--indigo)" stroke-width="1.8"/>
+                    <rect x="199" y="15" width="96" height="28" rx="6" fill="var(--indigo-cta)"/>
+                    <text x="247" y="32.5" fill="#FFFFFF" text-anchor="middle">Certified Link</text>
+                  </g>
+                </svg>
+              </div>
+              <p class="mstage__rule">Separately masks premises to block side clues and withholds images under live web text search—leaving uniquely identifiable visuals online.</p>
+            </div>
+            <div>
+              <div class="math-panel" style="margin-bottom:10px">
+                <span class="math-panel__lbl">Qualification Criterion</span>
+                <div class="math-expr" data-tex="\begin{aligned}\mathcal{A}_\Pi(q_r^{-u}, s_r) &= 0 \quad (\forall u \in U_r)\\ \mathcal{J}_\Pi(r) &= \min\{\lambda : \mathcal{A}_{\Pi,\lambda}(q_r) = 1\}\end{aligned}" data-display="true">
+                  <i>A</i><sub>&Pi;</sub>(<i>q<sub>r</sub><sup>&minus;u</sup></i>, <i>s<sub>r</sub></i>) = 0 (&forall;<i>u</i> &isin; <i>U<sub>r</sub></i>)<br><i>J</i><sub>&Pi;</sub>(<i>r</i>) = min{&lambda; : <i>A</i><sub>&Pi;,&lambda;</sub>(<i>q<sub>r</sub></i>) = 1}
+                </div>
+              </div>
+              <div class="mstage__stat"><strong>39.3%</strong> of same-image, same-premise QA groups mix prose-recoverable and visual-only facts.</div>
+            </div>
+          </article>
+
+          <article class="mstage mstage--2">
+            <div>
+              <div class="mstage__eyebrow">Stage 02 &middot; Compose</div>
+              <h3>Assemble backward acyclic graphs</h3>
+              <div class="mstage__viz">
+                <svg viewBox="0 0 284 58" width="100%" aria-hidden="true">
+                  <g font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="9.3" font-weight="700">
+                    <rect x="5" y="6" width="76" height="20" rx="5" fill="var(--indigo-soft)" stroke="var(--indigo-border)" stroke-width="1.3"/>
+                    <text x="43" y="19" fill="var(--indigo-strong)" text-anchor="middle">Visual QA</text>
+                    <rect x="5" y="32" width="76" height="20" rx="5" fill="var(--emerald-soft)" stroke="var(--emerald-border)" stroke-width="1.3"/>
+                    <text x="43" y="45" fill="var(--emerald-ink)" text-anchor="middle">Web QA</text>
+                    <path d="M 81 16 L 116 29 M 81 42 L 116 29" fill="none" stroke="var(--emerald)" stroke-width="1.8"/>
+                    <rect x="116" y="18" width="76" height="22" rx="5" fill="var(--emerald-wash)" stroke="var(--emerald-border)" stroke-width="1.4"/>
+                    <text x="154" y="32" fill="var(--emerald-ink)" text-anchor="middle">Join Hop</text>
+                    <line x1="192" y1="29" x2="212" y2="29" stroke="var(--emerald)" stroke-width="1.8"/>
+                    <rect x="212" y="17.5" width="67" height="23" rx="5.5" fill="#0D9488"/>
+                    <text x="245.5" y="32" fill="#FFFFFF" text-anchor="middle">Target</text>
+                  </g>
+                </svg>
+              </div>
+              <p class="mstage__rule">Works backward from a terminal QA across serial, branching, and converging joins while merging coreferent entities and bounding hub reuse.</p>
+            </div>
+            <div>
+              <div class="math-panel" style="margin-bottom:10px">
+                <span class="math-panel__lbl">Closed Producer Invariant</span>
+                <div class="math-expr" data-tex="\begin{aligned}\forall r \in V_G,\; \forall u &\in U_r \setminus P_0:\\ \exists!\, r' \prec_G r &\;\;\text{s.t.}\;\; y_{r'} = z_u\end{aligned}" data-display="true">
+                  &forall;<i>r</i> &isin; <i>V<sub>G</sub></i>, &forall;<i>u</i> &isin; <i>U<sub>r</sub></i> \ <i>P</i><sub>0</sub>:<br>&exist;! <i>r'</i> &prec;<sub><i>G</i></sub> <i>r</i> s.t. <i>y<sub>r'</sub></i> = <i>z<sub>u</sub></i>
+                </div>
+              </div>
+              <div class="mstage__stat"><strong>62.1%</strong> of visual QA outputs supply downstream premises rather than acting only as final lookups.</div>
+            </div>
+          </article>
+
+          <article class="mstage mstage--3">
+            <div>
+              <div class="mstage__eyebrow">Stage 03 &middot; Formulate</div>
+              <h3>Weave implicit defining relations</h3>
+              <div class="mstage__viz">
+                <svg viewBox="0 0 288 58" width="100%" aria-hidden="true">
+                  <g font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="9.2" font-weight="700">
+                    <rect x="4" y="17" width="84" height="24" rx="5" fill="var(--crimson-soft)" stroke="var(--crimson-border)" stroke-width="1.3"/>
+                    <text x="46" y="32" fill="var(--crimson-ink)" text-anchor="middle" text-decoration="line-through">&ldquo;Studio F&rdquo;</text>
+                    <line x1="91" y1="29" x2="115" y2="29" stroke="var(--violet)" stroke-width="2"/>
+                    <rect x="118" y="10" width="166" height="38" rx="6" fill="var(--violet-soft)" stroke="var(--violet-border)" stroke-width="1.3"/>
+                    <text x="201" y="25.5" fill="var(--violet-ink)" text-anchor="middle">&ldquo;the space labeled 14</text>
+                    <text x="201" y="39" fill="var(--violet-ink)" text-anchor="middle">in the section drawing&rdquo;</text>
+                  </g>
+                </svg>
+              </div>
+              <p class="mstage__rule">Recursively substitutes intermediate answers with verified defining clauses, audited for record-reference uniqueness and shortcut resistance.</p>
+            </div>
+            <div>
+              <div class="math-panel" style="margin-bottom:10px">
+                <span class="math-panel__lbl">Recursive Implicit Rendering</span>
+                <div class="math-expr" data-tex="\begin{aligned}\Phi(r) = \psi_r\bigl(&\{z_p\}_{p \in U_r \cap P_0},\\ &\{\Phi(\mathrm{prod}(u))\}_{u \in U_r \setminus P_0}\bigr)\end{aligned}" data-display="true">
+                  &Phi;(<i>r</i>) = &psi;<sub><i>r</i></sub>({<i>z<sub>p</sub></i>}<sub><i>p</i>&isin;<i>P</i><sub>0</sub></sub>, {&Phi;(prod(<i>u</i>))}<sub><i>u</i>&notin;<i>P</i><sub>0</sub></sub>)
+                </div>
+              </div>
+              <div class="mstage__stat">Holds closed-book bypass to <strong style="color:var(--violet)">4.7%</strong> (vs. <strong style="color:var(--crimson-ink)">26.3%</strong> when mid-chain entities are exposed).</div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Open Pipeline Overview Card -->
+        <div class="arch-card" data-reveal>
+          <div class="arch-card__head">
+            <div>
+              <div style="font-size:1rem;font-weight:750;color:var(--ink)">End-to-End Three-Stage Synthesis Pipeline</div>
+              <div style="font-size:0.82rem;color:var(--muted)">From conditional atomic qualification to backward DAG composition and implicit single-request rendering</div>
+            </div>
+          </div>
+          <button class="zoom-frame" type="button" data-zoom-src="assets/fig/fig2_evidenceweave_framework.png" data-zoom-cap="Overview of the EvidenceWeave three-stage task synthesis framework and worked REACH example.">
+            <img src="assets/fig/fig2_evidenceweave_framework.png" alt="Overview of the three-stage EvidenceWeave task synthesis framework" loading="lazy">
+            <span class="zoom-pill"><svg class="icon" style="width:14px;height:14px"><use href="#i-zoom"/></svg>Click to zoom</span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 · FLOATING ARCHITECTURAL CHAPTER: SIDE-BY-SIDE EXAMPLES -->
+    <div class="chapter-wrap">
+      <section id="studio" class="chapter-shell" aria-labelledby="studio-title">
+        <div class="container">
+          <header class="sec-header" data-reveal>
+            <div class="sec-kicker"><span class="sec-idx">03</span>Task Contrast</div>
+            <h2 class="sec-title" id="studio-title">See how <span>shortcuts get closed</span></h2>
+            <p class="sec-lead">
+              Compare shortcut-prone constructions against EvidenceWeave&rsquo;s certified formulations across four representative failure modes.
+            </p>
+          </header>
+
+          <div class="studio" id="case-studio" data-reveal>
+            <div class="studio__bar" role="tablist" aria-label="Task comparison cases">
+              <button class="st-tab is-active" role="tab" aria-selected="true" type="button" data-studio-idx="0">01 &middot; Dual-Drawing Discovery</button>
+              <button class="st-tab" role="tab" aria-selected="false" type="button" data-studio-idx="1">02 &middot; Prose Duplication</button>
+              <button class="st-tab" role="tab" aria-selected="false" type="button" data-studio-idx="2">03 &middot; 5-Hop Premise Bypass</button>
+              <button class="st-tab" role="tab" aria-selected="false" type="button" data-studio-idx="3">04 &middot; Mid-Chain Disclosure</button>
+            </div>
+            <div class="studio__panes" id="studio-panes"></div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 04 · RESULTS: HEADLINE CALLOUTS + INTERACTIVE CHARTS + OPEN MAIN RESULTS TABLE -->
+    <section id="results" class="section" aria-labelledby="results-title">
+      <div class="container">
+        <header class="sec-header" data-reveal>
+          <div class="sec-kicker"><span class="sec-idx">04</span>Experimental Results</div>
+          <h2 class="sec-title" id="results-title">Stronger deep search with <span>1/3 the training tokens</span></h2>
+          <p class="sec-lead">
+            One stage of SFT on verified <code>Qwen3.7-Plus</code> trajectories (<code>335M</code> tokens, no RL) lifts <code>Qwen3.5-27B</code> across all five core deep-search benchmarks.
+          </p>
+        </header>
+
+        <div class="results-banners" data-stagger-group>
+          <div class="rbanner">
+            <div class="rbanner__big">39.4% &rarr; <span style="color:var(--indigo)">46.4%</span> (+7.0 pp)</div>
+            <p class="rbanner__txt">Mean gain across 5 deep-search benchmarks (+5.2 to +9.3 per suite), surpassing <strong>Qwen3.5-397B-A17B (44.2%)</strong> while keeping factual search at <strong>79.1%</strong>.</p>
+          </div>
+          <div class="rbanner rbanner--em">
+            <div class="rbanner__big"><span style="color:var(--emerald-ink)">+7.2 pp</span> (335M) vs. +2.9 pp (994M)</div>
+            <p class="rbanner__txt">Under the exact same backbone, teacher, and SFT setup, certified query necessity beats a <strong>3&times; larger</strong> combined public-query pool on every suite.</p>
+          </div>
+        </div>
+
+        <!-- Interactive 9-Benchmark Chart -->
+        <div class="obs-card" data-reveal>
+          <div class="obs-card__head">
+            <div>
+              <h3 class="obs-card__title">Accuracy across nine multimodal search benchmarks</h3>
+              <p class="obs-card__sub">Hover any row for exact scores &amp; frontier references (% &middot; mean of 4 runs). Indigo = Deep search; Emerald = Factual search.</p>
+            </div>
+            <div class="seg-group" role="group" aria-label="Chart view mode">
+              <button class="seg-pill is-active" type="button" data-main-mode="cat">By Category</button>
+              <button class="seg-pill" type="button" data-main-mode="gain">Rank by Gain</button>
+              <button class="seg-pill" type="button" data-main-mode="refs">Overlay 397B &amp; Teacher</button>
+            </div>
+          </div>
+          <div id="chart-main"></div>
+        </div>
+
+        <!-- Controlled Same-Backbone Split -->
+        <div class="attrib-split" data-reveal>
+          <ul class="clean-points">
+            <li>
+              <strong>Isolated query-source comparison</strong>
+              Holds <code>Qwen3.5-27B</code>, difficulty screening, <code>Qwen3.7-Plus</code> visual-filtered rollouts, and SFT strictly fixed.
+            </li>
+            <li>
+              <strong>Trajectory filtering cannot fix leaky queries</strong>
+              Even after keeping only visual-tool rollouts, public query pools transfer modestly (<strong>&minus;0.5 to +2.9 pp</strong>).
+            </li>
+            <li>
+              <strong>Premise qualification directly boosts SFT</strong>
+              Omitting premise qualification drops 4-suite SFT accuracy from <strong>44.5% to 41.2%</strong> (&minus;3.3 pp).
+            </li>
+          </ul>
+
+          <div class="obs-card" style="margin-bottom:0">
+            <div class="obs-card__head" style="margin-bottom:10px">
+              <div style="font-size:0.96rem;font-weight:750;color:var(--ink)">Same-backbone &amp; same-teacher SFT</div>
+              <div class="seg-group" role="group" aria-label="Select benchmark suite">
+                <button class="seg-pill is-active" type="button" data-src-suite="mean">4-Suite Mean</button>
+                <button class="seg-pill" type="button" data-src-suite="mmbc">MMBC</button>
+                <button class="seg-pill" type="button" data-src-suite="mms">MMS+</button>
+                <button class="seg-pill" type="button" data-src-suite="bcv3">BC-V&sup3;</button>
+                <button class="seg-pill" type="button" data-src-suite="visb">VisB</button>
+              </div>
+            </div>
+            <div id="chart-sources"></div>
+          </div>
+        </div>
+
+        <!-- Open Complete Main Results Table (Directly Visible — Not Collapsed!) -->
+        <div class="obs-card" style="margin-bottom:0" data-reveal>
+          <div class="obs-card__head">
+            <div>
+              <h3 class="obs-card__title">Complete Comparison with Larger Models, Frontier APIs &amp; 27B–32B Search Agents</h3>
+              <p class="obs-card__sub">Accuracy (%, mean of 4 runs per question). <sup>&dagger;</sup>Published native numbers; unmarked rows evaluated under our unified environment.</p>
+            </div>
+            <a class="btn btn--sm" href="assets/evidenceweave_results.csv" download><svg class="icon" style="width:14px;height:14px"><use href="#i-down"/></svg>Download CSV</a>
+          </div>
+          <div class="table-scroll">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>Model</th>
+                  <th>MMBC</th>
+                  <th>MMS+</th>
+                  <th>BC-V&sup3;</th>
+                  <th>VisB</th>
+                  <th>BC-VL</th>
+                  <th>Deep Avg.</th>
+                  <th>MMSearch</th>
+                  <th>SimpleVQA</th>
+                  <th>LiveVQA</th>
+                  <th>FVQA</th>
+                  <th>Fact. Avg.</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr class="t-sec"><th colspan="12">Larger models and API references</th></tr>
+                <tr><td>Qwen3.5-397B-A17B</td><td>46.0</td><td>42.1</td><td>31.0</td><td>52.7</td><td>49.4</td><td class="col-hi">44.2</td><td>78.3</td><td>76.4</td><td>85.2</td><td>77.1</td><td class="col-hi">79.3</td></tr>
+                <tr><td>Qwen3.7-Plus (Teacher)</td><td>37.1</td><td>46.3</td><td>42.3</td><td>59.8</td><td><strong>55.6</strong></td><td class="col-hi"><strong>48.2</strong></td><td>80.7</td><td>77.7</td><td>84.6</td><td>79.7</td><td class="col-hi">80.7</td></tr>
+                <tr><td>Qwen3.8-Max</td><td><strong>53.2</strong></td><td><strong>59.1</strong></td><td><strong>56.3</strong></td><td><strong>66.9</strong></td><td>&mdash;</td><td class="col-hi">&mdash;</td><td><strong>84.0</strong></td><td><strong>83.8</strong></td><td><strong>88.8</strong></td><td><strong>85.6</strong></td><td class="col-hi"><strong>85.6</strong></td></tr>
+
+                <tr class="t-sec"><th colspan="12">Post-trained search agents and base reference (27B–32B)</th></tr>
+                <tr><td>WebWatcher-32B<sup>&dagger;</sup></td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>27.0</td><td class="col-hi">&mdash;</td><td>55.3</td><td>59.0</td><td>58.7</td><td>&mdash;</td><td class="col-hi">&mdash;</td></tr>
+                <tr><td>SenseNova-MARS-32B<sup>&dagger;</sup></td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td class="col-hi">&mdash;</td><td>74.3</td><td>74.1</td><td>60.8</td><td>72.6</td><td class="col-hi">70.5</td></tr>
+                <tr><td>Vision-DeepResearch-30B-A3B<sup>&dagger;</sup></td><td>&mdash;</td><td>28.5</td><td>&mdash;</td><td>&mdash;</td><td>53.7</td><td class="col-hi">&mdash;</td><td>69.6</td><td>&mdash;</td><td>77.6</td><td>74.2</td><td class="col-hi">&mdash;</td></tr>
+                <tr><td>OpenSearch-VL-30B-A3B<sup>&dagger;</sup></td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>41.1</td><td class="col-hi">&mdash;</td><td>68.7</td><td>74.9</td><td>67.4</td><td>73.2</td><td class="col-hi">71.1</td></tr>
+                <tr><td>REDSearcher-MM-SFT-30B-A3B<sup>&dagger;</sup></td><td>25.3</td><td>20.2</td><td>&mdash;</td><td>&mdash;</td><td>55.3</td><td class="col-hi">&mdash;</td><td>70.3</td><td>&mdash;</td><td>78.5</td><td>&mdash;</td><td class="col-hi">&mdash;</td></tr>
+                <tr><td>REDSearcher-MM-RL-30B-A3B<sup>&dagger;</sup></td><td>23.5</td><td>26.6</td><td>&mdash;</td><td>&mdash;</td><td><strong>57.2</strong></td><td class="col-hi">&mdash;</td><td>72.9</td><td>&mdash;</td><td>79.3</td><td>&mdash;</td><td class="col-hi">&mdash;</td></tr>
+                <tr><td>MM-DeepResearch-32B<sup>&dagger;</sup></td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td>43.0</td><td class="col-hi">&mdash;</td><td>69.0</td><td>67.6</td><td>68.0</td><td>70.1</td><td class="col-hi">68.7</td></tr>
+                <tr><td>MTA-DeepSearch-32B<sup>&dagger;</sup></td><td>&mdash;</td><td>31.9</td><td>&mdash;</td><td>&mdash;</td><td>53.8</td><td class="col-hi">&mdash;</td><td><strong>82.4</strong></td><td>&mdash;</td><td>&mdash;</td><td>76.0</td><td class="col-hi">&mdash;</td></tr>
+                <tr><td>LMM-Searcher-30B-A3B<sup>&dagger;</sup></td><td>30.1</td><td>34.8</td><td>&mdash;</td><td>48.3</td><td>&mdash;</td><td class="col-hi">&mdash;</td><td>72.3</td><td>&mdash;</td><td>&mdash;</td><td>&mdash;</td><td class="col-hi">&mdash;</td></tr>
+                <tr><td>Qwen3.5-27B</td><td>31.3</td><td>37.6</td><td>31.7</td><td>48.5</td><td>47.9</td><td class="col-hi">39.4</td><td>79.3</td><td>74.5</td><td>84.5</td><td>75.7</td><td class="col-hi">78.5</td></tr>
+                <tr class="t-ours"><td>EvidenceWeave-27B (Ours)</td><td>38.4</td><td>42.8</td><td>41.0</td><td>55.6</td><td>54.4</td><td class="col-hi">46.4</td><td>78.0</td><td>75.6</td><td>85.7</td><td>77.2</td><td class="col-hi">79.1</td></tr>
+                <tr class="t-delta"><td>&Delta; vs. Qwen3.5-27B</td><td>+7.1</td><td>+5.2</td><td>+9.3</td><td>+7.1</td><td>+6.5</td><td class="col-hi">+7.0</td><td style="color:var(--crimson-ink)">&minus;1.3</td><td>+1.1</td><td>+1.2</td><td>+1.5</td><td class="col-hi">+0.6</td></tr>
+              </tbody>
+            </table>
+          </div>
+          <p style="margin:10px 2px 0;font-size:0.78rem;color:var(--muted)">
+            Benchmarks: <strong>MMBC</strong> = MM-BrowseComp, <strong>MMS+</strong> = MMSearch-Plus, <strong>BC-V&sup3;</strong> = BrowseComp-V&sup3;, <strong>VisB</strong> = VisBrowse-Bench, <strong>BC-VL</strong> = BrowseComp-VL.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 · FLOATING ARCHITECTURAL CHAPTER: BEHAVIORAL SHIFTS -->
+    <div class="chapter-wrap">
+      <section id="proofs" class="chapter-shell" aria-labelledby="proofs-title">
+        <div class="container">
+          <header class="sec-header" data-reveal>
+            <div class="sec-kicker"><span class="sec-idx">05</span>Why It Works</div>
+            <h2 class="sec-title" id="proofs-title">Fine-grained visual discovery, <span>not brute-force tool calls</span></h2>
+            <p class="sec-lead">
+              Controlled ablations confirm that gains come from genuine online visual necessity and chained <code>search &rarr; crop</code> inspection rather than higher call volume.
+            </p>
+          </header>
+
+          <div class="pillar-grid" data-stagger-group>
+            <article class="pcard">
+              <div>
+                <div class="pcard__idx">01 &middot; Causal Visual Dependence</div>
+                <div class="pcard__num">45.3% &rarr; <span style="color:var(--crimson)">6.2%</span></div>
+                <h3>Online visuals are strictly required</h3>
+                <p class="pcard__txt">Holding supplied media fixed across 8 attempts, removing online visual tools collapses solving by <strong>39.1 pp</strong>—while closed-book bypass stays at <strong>4.7%</strong>.</p>
+              </div>
+              <div class="pcard__svg">
+                <svg viewBox="0 0 268 66" width="100%" aria-hidden="true">
+                  <g font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="10.1" font-weight="700">
+                    <rect x="0" y="4" width="184" height="14" rx="3.5" fill="var(--emerald)"/>
+                    <text x="191" y="15" fill="var(--emerald-ink)">45.3% Full</text>
+                    <rect x="0" y="24" width="26" height="14" rx="3.5" fill="var(--crimson)"/>
+                    <text x="33" y="35" fill="var(--crimson-ink)">6.2% Text-only (&minus;39.1 pp)</text>
+                    <text x="0" y="57" font-size="9.4" fill="var(--muted)" font-weight="600">No-tool bypass: 4.7% Ours vs. 17.9% / 26.3% ablations</text>
+                  </g>
+                </svg>
+              </div>
+            </article>
+
+            <article class="pcard">
+              <div>
+                <div class="pcard__idx">02 &middot; Same-Backbone Tool Profile</div>
+                <div class="pcard__num"><span style="color:var(--indigo)">4.72</span> <span style="font-size:1.05rem;font-weight:700;color:var(--muted)">vs. &lt; 0.75</span></div>
+                <h3>6.2&times;–14.3&times; more local region cropping</h3>
+                <p class="pcard__txt">Public-query SFT on the same 27B backbone reaches similar total calls (<code>38–48</code>/task) yet rarely crops images; EvidenceWeave-27B selectively scales local inspection.</p>
+              </div>
+              <div class="pcard__svg">
+                <svg viewBox="0 0 268 66" width="100%" aria-hidden="true">
+                  <g font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="10.1" font-weight="700">
+                    <text x="0" y="16" fill="var(--muted)">Public SFT crops/task</text>
+                    <rect x="128" y="5" width="16" height="13" rx="3" fill="var(--chart-bar-muted)"/>
+                    <text x="150" y="16" fill="var(--muted)">&lt; 0.75</text>
+                    <text x="0" y="38" fill="var(--indigo-strong)">Ours crops/task</text>
+                    <rect x="128" y="27" width="98" height="13" rx="3" fill="var(--indigo-mid)"/>
+                    <text x="232" y="38" fill="var(--indigo-strong)">4.72</text>
+                    <text x="0" y="58" font-size="9.4" fill="var(--muted)" font-weight="600">Web text search volume stays ~1.0&times; across suites</text>
+                  </g>
+                </svg>
+              </div>
+            </article>
+
+            <article class="pcard">
+              <div>
+                <div class="pcard__idx">03 &middot; Connected Multimodal Chains</div>
+                <div class="pcard__num">4.7% &rarr; <span style="color:var(--emerald-ink)">19.8%</span></div>
+                <h3>Early planning &amp; 4.2&times; search &rarr; crop</h3>
+                <p class="pcard__txt">Retrieved web images pipe directly into region cropping and follow-up reverse search, while Turn-3 visual engagement jumps from <strong>38.0% to 82.1%</strong>.</p>
+              </div>
+              <div class="pcard__svg">
+                <svg viewBox="0 0 268 66" width="100%" aria-hidden="true">
+                  <g font-family="Plus Jakarta Sans, Inter, sans-serif" font-size="9.9" font-weight="700">
+                    <text x="0" y="15" fill="var(--emerald-ink)">Turn &le; 3 visual</text>
+                    <rect x="92" y="5" width="124" height="12" rx="3" fill="var(--emerald)"/>
+                    <text x="222" y="15" fill="var(--emerald-ink)">82.1%</text>
+                    <text x="0" y="36" fill="var(--indigo-strong)">&ge; 2 visual tools</text>
+                    <rect x="92" y="26" width="86" height="12" rx="3" fill="var(--indigo-mid)"/>
+                    <text x="184" y="36" fill="var(--indigo-strong)">48.8% (2.8&times;)</text>
+                    <text x="0" y="58" font-size="9.4" fill="var(--muted)" font-weight="600">Crop &rarr; reverse search quadruples: 0.8% &rarr; 3.3%</text>
+                  </g>
+                </svg>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 06 · CITATION & ACKNOWLEDGMENTS -->
+    <section id="citation" class="section" aria-labelledby="bib-title">
+      <div class="container container--narrow" data-reveal>
+        <div class="sec-kicker"><span class="sec-idx">06</span>Citation</div>
+        <h2 class="sec-title" id="bib-title" style="margin-bottom:16px">Cite <span>EvidenceWeave</span></h2>
+
+        <div class="bib-studio">
+          <div class="bib-studio__bar">
+            <span class="bib-studio__name">evidenceweave.bib &middot; arXiv:2612.34262</span>
+            <div style="display:flex;gap:8px">
+              <a class="th-btn" href="assets/evidenceweave.bib" download style="display:inline-flex;align-items:center;gap:5px"><svg class="icon" style="width:13px;height:13px"><use href="#i-down"/></svg>Download</a>
+              <button class="th-btn" id="copy-bib-btn" type="button" style="background:var(--indigo-cta);border-color:var(--indigo-cta);color:#FFF;display:inline-flex;align-items:center;gap:5px"><svg class="icon" style="width:13px;height:13px"><use href="#i-copy"/></svg><span>Copy BibTeX</span></button>
+            </div>
+          </div>
+<pre><code id="bibtex-code">@misc{ma2026evidencebuildanswersufficiencynecessity,
+      title={More Evidence to Build Than to Answer: The Sufficiency-Necessity Gap in Task Synthesis for Multimodal Search Agent Post-Training}, 
+      author={Zi-Ao Ma and Liyan Liu and Zhijing Wu and Xiaohan Yu and Lang Mei and Chong Chen and Li Huang and Chao Feng and Jinchao Ma and Sichen Kang and Siyu Mo and Eric Tao and Xian-Ling Mao},
+      year={2026},
+      eprint={2612.34262},
+      archivePrefix={arXiv},
+      primaryClass={cs.CL},
+      url={https://arxiv.org/abs/2612.34262}, 
+}</code></pre>
+        </div>
+
+        <div class="ack-open">
+          <strong>Acknowledgments.</strong> This work was supported by the National Key Research and Development Program of China (No. 2024YFF0908200), the National Natural Science Foundation of China (No. 62572056, 62302040), the Beijing Institute of Technology Research Fund Program for Young Scholars, and the Young Elite Scientists Sponsorship Program of the Beijing High Innovation Plan (No. 20250798).
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Harmonious Soft-Mineral Institutional Footer -->
+  <footer class="footer">
+    <div class="container footer__inner">
+      <div>
+        <div class="footer__brand">
+          <img src="assets/ew-mark.svg" width="26" height="26" alt="" style="border-radius:6px">
+          <span>Evidence<span style="color:var(--emerald)">Weave</span> &middot; ICLR 2027</span>
+        </div>
+        <div>Beijing Institute of Technology &middot; Huawei Technologies Ltd.</div>
+      </div>
+      <nav class="footer__links" aria-label="External links">
+        <a href="https://arxiv.org/abs/2612.34262" target="_blank" rel="noopener">arXiv:2612.34262</a>
+        <a href="https://arxiv.org/pdf/2612.34262" target="_blank" rel="noopener">Paper (PDF)</a>
+        <a href="https://github.com/Academic-Hammer/EvidenceWeave" target="_blank" rel="noopener">GitHub</a>
+        <a href="#top">Back to top &uarr;</a>
+      </nav>
+    </div>
+  </footer>
+
+  <!-- Frosted Light Interactive Chart Tooltip -->
+  <div class="chart-tip" id="chart-tooltip" role="status" aria-live="polite"></div>
+
+  <!-- Fullscreen Lightbox -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Fullscreen schematic preview">
+    <div class="lightbox__box">
+      <button class="lightbox__close" id="lightbox-close" type="button" aria-label="Close preview">&times;</button>
+      <img id="lightbox-img" src="" alt="Enlarged schematic">
+      <p class="lightbox__cap" id="lightbox-cap"></p>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
